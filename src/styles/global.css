@@ -1,0 +1,273 @@
+/* Global styles - cleaned selectors */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Skip navigation */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  background: #667eea;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 0 0 8px 8px;
+  z-index: 1000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-nav:focus {
+  top: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Nav */
+.nav-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: rgba(255,255,255,0.9);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.nav-bar button {
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-bar button:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.nav-active {
+  background: #667eea !important;
+  color: white !important;
+}
+
+/* Forms */
+.session-form, .pdr-form, .review-form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.session-form h3, .pdr-form h3 {
+  margin-bottom: 20px;
+  color: #444;
+}
+
+.session-form div, .pdr-form div {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #5a67d8;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Message styles */
+.message {
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.message-success {
+  background: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.message-error {
+  background: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+  margin: 20px 0;
+}
+
+/* Lists */
+.session-list, .pdr-list {
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.session-list ul, .pdr-list ul {
+  list-style: none;
+}
+
+.session li, .pdr li {
+  background: white;
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.pdr.pendente { border-left-color: #f59e0b; }
+.pdr.em-progresso { border-left-color: #10b981; }
+.pdr.concluida { border-left-color: #059669; }
+
+/* Overdue PDRs */
+.pdr.overdue {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+.overdue-badge {
+  display: inline-block;
+  background: #ef4444;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 700;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.session.pendente { border-left-color: #f59e0b; }
+.session.concluida { border-left-color: #10b981; }
+.session.adiada { border-left-color: #ef4444; }
+
+.status-badge, .priority-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.status-badge.pendente, .priority-badge.baixa { 
+  background: #fef3c7; 
+  color: #92400e; 
+}
+.status-badge.concluida, .priority-badge.alta { 
+  background: #d1fae5; 
+  color: #065f46; 
+}
+.status-badge.em-progresso, .priority-badge.media { 
+  background: #dbeafe; 
+  color: #1e40af; 
+}
+.status-badge.adiada { 
+  background: #fee2e2; 
+  color: #991b1b; 
+}
+
+/* Action buttons */
+.session-actions, .pdr-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-primary { background: #10b981; }
+.btn-primary:hover { background: #059669; }
+
+.btn-warning { background: #f59e0b; }
+.btn-warning:hover { background: #d97706; }
+
+.btn-danger { 
+  background: #ef4444; 
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.btn-danger:hover { background: #dc2626; }
+
+.btn-progress { 
+  background: #3b82f6; 
+}
+.btn-progress:hover { background: #2563eb; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+  
+  .nav-bar {
+    flex-direction: column;
+  }
+  
+  .session-actions, .pdr-actions {
+    justify-content: center;
+  }
+}
